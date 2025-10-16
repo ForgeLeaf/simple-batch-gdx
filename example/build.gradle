@@ -7,7 +7,7 @@ plugins {
     id "application"
 }
 
-sourceSets.main.resources.srcDirs += [rootProject.file("assets").path]
+sourceSets.main.resources.srcDirs += [file("assets").path]
 mainClassName = "com.forgeleaf.simplebatch.example.SimpleBatchExample"
 application.setMainClass(mainClassName)
 eclipse.project.name = appName + "-example"
@@ -27,7 +27,7 @@ dependencies {
 def os = System.properties["os.name"].toString().toLowerCase()
 
 run {
-    workingDir = rootProject.file("assets").path
+    workingDir = file("assets").path
     if (os.contains("mac"))
         jvmArgs += "-XstartOnFirstThread"
 }
