@@ -1,0 +1,45 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url "https://s01.oss.sonatype.org" }
+        gradlePluginPortal()
+        mavenLocal()
+        google()
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
+        maven { url "https://s01.oss.sonatype.org/content/repositories/snapshots/" }
+    }
+}
+
+group = "com.forgeleaf.simplebatch"
+version = projectVersion
+
+allprojects {
+    apply plugin: "eclipse"
+    apply plugin: "idea"
+    idea {
+        module {
+            outputDir file("build/classes/java/main")
+            testOutputDir file("build/classes/java/test")
+        }
+    }
+}
+
+configure(subprojects) {
+    apply plugin: "java-library"
+    sourceCompatibility = 17
+    compileJava {
+        options.incremental = true
+    }
+}
+
+subprojects {
+    ext.appName = "SimpleBatch"
+    version = projectVersion;
+    repositories {
+        mavenCentral()
+        maven { url "https://s01.oss.sonatype.org" }
+        mavenLocal()
+    }
+}
+
+eclipse.project.name = "SimpleBatch-parent"
